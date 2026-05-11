@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ozgur Gurbuz — Data Analyst & ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1b1f2b;
+    --accent: #4af0b0;
+    --accent2: #2dd4f0;
+    --text: #e8eaf0;
+    --muted: #7c849a;
+    --border: rgba(255,255,255,0.07);
+    --card: #161a24;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 5rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-inner { max-width: 700px; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+  h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-bio {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0f14;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #6df7c0; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content { max-width: 1100px; margin: 0 auto; padding: 5rem 3rem; }
+
+  /* ── SECTION HEADER ── */
+  .sec-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .sec-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #fff;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(74,240,176,0.25); transform: translateY(-2px); }
+  .skill-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.75rem;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: rgba(74,240,176,0.3); transform: translateY(-3px); }
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+    opacity: 0.6;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: rgba(74,240,176,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(74,240,176,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-meta { }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  .exp-org {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: #fff;
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 0.2rem 0 0.2rem 1rem;
+    position: relative;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 0.28rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+  .contact-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .contact-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: rgba(74,240,176,0.3); transform: translateX(4px); }
+  .contact-link-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 60px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .contact-link-val { color: var(--muted); font-size: 13px; font-family: 'DM Mono', monospace; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    position: relative; z-index: 1;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-tag   { animation-delay: 0.1s; }
+  h1          { animation-delay: 0.25s; }
+  .hero-bio   { animation-delay: 0.4s; }
+  .hero-cta   { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .content { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-inner { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">OG.dev</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">Available for opportunities</p>
+    <h1>Ozgur<br><em>Gurbuz</em></h1>
+    <p class="hero-bio">
+      Data Analyst &amp; M.S. Computer Science candidate at Chicago State University. 
+      I build machine learning pipelines, cloud ETL workflows, and interactive dashboards 
+      that turn complex data into actionable insight.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="content">
+    <p class="sec-label">Capabilities</p>
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <p class="skill-card-label">Languages &amp; Data</p>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-label">Databases &amp; SQL</p>
+        <div class="skill-tags">
+          <span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">BigQuery</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-label">BI &amp; Visualization</p>
+        <div class="skill-tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-label">Cloud &amp; Infra</p>
+        <div class="skill-tags">
+          <span class="tag">GCP</span>
+          <span class="tag">Cloud Storage</span>
+          <span class="tag">BigQuery</span>
+          <span class="tag">IAM</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-label">Machine Learning</p>
+        <div class="skill-tags">
+          <span class="tag">Isolation Forest</span>
+          <span class="tag">Classification</span>
+          <span class="tag">Regression</span>
+          <span class="tag">Anomaly Detection</span>
+          <span class="tag">ROC-AUC</span>
+          <span class="tag">PR-AUC</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <p class="skill-card-label">Education</p>
+        <div class="skill-tags">
+          <span class="tag">M.S. CS — CSU 2026</span>
+          <span class="tag">M.A. Pol. Sci.</span>
+          <span class="tag">B.A. Pol. Sci.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="content">
+    <p class="sec-label">Work</p>
+    <h2 class="sec-title">Selected Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <p class="project-num">01 — IEEE Nexus</p>
+        <h3 class="project-title">Credit Card Fraud Detection</h3>
+        <p class="project-desc">
+          Anomaly detection model using Isolation Forest on a highly imbalanced dataset 
+          (284K transactions, 0.17% fraud rate). Engineered PCA components and log-transformed 
+          variables; evaluated with ROC-AUC and PR-AUC. Presented at IEEE Nexus Conference.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">Isolation Forest</span>
+          <span class="stack-tag">Kaggle</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-num">02 — GCP</p>
+        <h3 class="project-title">BigQuery ETL Pipeline &amp; BI Dashboard</h3>
+        <p class="project-desc">
+          End-to-end ETL pipeline from Google Cloud Storage through BigQuery to production tables. 
+          Implemented data cleaning, partitioning, and transformation for scalable analytics. 
+          Built interactive KPI dashboard in Looker Studio with IAM-secured cloud architecture.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">BigQuery</span>
+          <span class="stack-tag">GCS</span>
+          <span class="stack-tag">Looker Studio</span>
+          <span class="stack-tag">IAM</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-num">03 — Analytics</p>
+        <h3 class="project-title">Ride-Sharing Spatio-Temporal Analysis</h3>
+        <p class="project-desc">
+          Analyzed relationships between trip distance, pricing, and time-of-day patterns. 
+          Engineered spatial and temporal features to improve analysis accuracy; 
+          delivered insights through statistical analysis and data visualization.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">Matplotlib</span>
+          <span class="stack-tag">Feature Engineering</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-num">04 — IoT &amp; ML</p>
+        <h3 class="project-title">Intelligent Car Seat System</h3>
+        <p class="project-desc">
+          Designed IoT-based system integrating multi-sensor data, MCU processing, ML, 
+          and cloud connectivity. Proposed real-time fatigue detection and health monitoring 
+          via sensor fusion with closed-loop actuation and scalable OEM deployment.
+        </p>
+        <div class="project-stack">
+          <span class="stack-tag">IoT</span>
+          <span class="stack-tag">Sensor Fusion</span>
+          <span class="stack-tag">ML</span>
+          <span class="stack-tag">Cloud</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="content">
+    <p class="sec-label">Background</p>
+    <h2 class="sec-title">Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Spring 2026</p>
+          <p class="exp-org">Chicago State University</p>
+        </div>
+        <div>
+          <h3 class="exp-role">Research Assistant — Machine Learning &amp; Data Analysis</h3>
+          <ul class="exp-bullets">
+            <li>Conducted research on anomaly detection in financial transactions using ML techniques</li>
+            <li>Developed and evaluated Isolation Forest models on highly imbalanced datasets</li>
+            <li>Prepared research paper and presented findings at IEEE Nexus Conference</li>
+            <li>Analyzed model performance using ROC-AUC and Precision-Recall metrics</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Spring 2026</p>
+          <p class="exp-org">Chicago State University</p>
+        </div>
+        <div>
+          <h3 class="exp-role">Learning Assistant — Data Science I</h3>
+          <ul class="exp-bullets">
+            <li>Facilitated small-group problem-solving sessions using data-driven reasoning</li>
+            <li>Guided students through their thinking process using probing questions</li>
+            <li>Supported an interactive, active-learning classroom environment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Sep 2022 – Apr 2023</p>
+          <p class="exp-org">World Expo Int'l</p>
+        </div>
+        <div>
+          <h3 class="exp-role">Business Development &amp; Operations Manager</h3>
+          <ul class="exp-bullets">
+            <li>Managed logistics, vendor coordination, and project timelines for international events</li>
+            <li>Analyzed operational KPIs to improve planning and execution efficiency</li>
+            <li>Led cross-functional coordination across teams and stakeholders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Oct 2019 – Sep 2022</p>
+          <p class="exp-org">British Council</p>
+        </div>
+        <div>
+          <h3 class="exp-role">Customer Services Assistant</h3>
+          <ul class="exp-bullets">
+            <li>Maintained CRM systems and managed customer data records</li>
+            <li>Delivered high-quality client support across multiple channels</li>
+            <li>Supported digital content updates and operational processes</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-heading">Let's <em>work</em><br>together.</h2>
+      <p class="contact-sub">
+        Open to data analyst, ML engineer, and research roles. 
+        Feel free to reach out via email or LinkedIn.
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:ogurbuz89@gmail.com" class="contact-link">
+        <span class="contact-link-icon">Email</span>
+        <span class="contact-link-val">ogurbuz89@gmail.com</span>
+      </a>
+      <a href="https://linkedin.com/in/ozgurgrbz" target="_blank" class="contact-link">
+        <span class="contact-link-icon">LinkedIn</span>
+        <span class="contact-link-val">linkedin.com/in/ozgurgrbz</span>
+      </a>
+      <a href="tel:+12242249400" class="contact-link">
+        <span class="contact-link-icon">Phone</span>
+        <span class="contact-link-val">+1 (224) 224-9400</span>
+      </a>
+      <a href="https://github.com" target="_blank" class="contact-link">
+        <span class="contact-link-icon">GitHub</span>
+        <span class="contact-link-val">github.com/ozgurgrbz</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Ozgur Gurbuz &nbsp;·&nbsp; Built with HTML/CSS/JS
+</footer>
+
+</body>
+</html>
